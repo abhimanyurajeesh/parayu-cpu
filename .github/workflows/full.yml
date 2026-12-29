@@ -1,21 +1,16 @@
-name: Build image
+name: Prepare the full version
 
 on:
   workflow_dispatch:
   push:
-    branches: [main]
-    paths-ignore: [.gitignore]
+    branches: [full]
 
 concurrency:
-  group: build
+  group: full
   cancel-in-progress: true
 
 permissions:
   contents: read
-  packages: write
-
-env:
-  IMAGE: ghcr.io/abhimanyurajeesh/parayu-cpu
 
 jobs:
   image:
@@ -41,35 +36,53 @@ jobs:
           sudo mkswap /parayu-swap
           sudo swapon /parayu-swap
 
-      - name: Convert Parayu to 4 bits
+      - name: Convert Parayu
         run: |
           ./convert.sh "$(mktemp -d)"
           sudo swapoff /parayu-swap
           sudo rm /parayu-swap
 
-      - name: Hand over the language part
-        uses: actions/upload-artifact@v7
+      - name: Cut it into parts
+        run: |
+          cd models
+          for name in full half; do
+            split -b 4G --numeric-suffixes=1 --suffix-length=1 $name.gguf $name.gguf.
+            rm $name.gguf
+          done
+          ls -l
+
+      - uses: actions/upload-artifact@v7
         with:
-          path: models/parayu.gguf
+          path: models/full.gguf.1
           archive: false
           retention-days: 1
 
-      - name: Hand over the speech part
-        uses: actions/upload-artifact@v7
+      - uses: actions/upload-artifact@v7
         with:
-          path: models/mmproj.gguf
+          path: models/full.gguf.2
           archive: false
           retention-days: 1
 
-      - name: Build
-        run: docker build -t "$IMAGE:v0-q4" .
+      - uses: actions/upload-artifact@v7
+        with:
+          path: models/full.gguf.3
+          archive: false
+          retention-days: 1
 
-      - name: Check that it fits and answers
-        run: |
-          sudo apt-get update -qq && sudo apt-get install -qq -y espeak-ng ffmpeg >/dev/null
-          ./smoke.sh "$IMAGE:v0-q4"
+      - uses: actions/upload-artifact@v7
+        with:
+          path: models/full.gguf.4
+          archive: false
+          retention-days: 1
 
-      - name: Publish
-        run: |
-          echo "${{ github.token }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
-          docker push "$IMAGE:v0-q4"
+      - uses: actions/upload-artifact@v7
+        with:
+          path: models/half.gguf.1
+          archive: false
+          retention-days: 1
+
+      - uses: actions/upload-artifact@v7
+        with:
+          path: models/half.gguf.2
+          archive: false
+          retention-days: 1

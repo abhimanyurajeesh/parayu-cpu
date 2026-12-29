@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Downloads Parayu and writes models/parayu.gguf (4-bit) and models/mmproj.gguf.
-# Needs about 35 GB of free disk. Usage: convert.sh <work-dir>
+# Downloads Parayu and writes models/full.gguf (its own 16 bits) and models/half.gguf (8-bit).
+# Needs about 45 GB of free disk. Usage: convert.sh <work-dir>
 set -euo pipefail
 
 REPO=ohcnetwork/parayu
@@ -27,12 +27,9 @@ echo "$WEIGHTS_SHA256  $work/hf/model.safetensors" | sha256sum -c
 jq 'del(.extra_special_tokens)' "$work/hf/tokenizer_config.json" >"$work/tokenizer_config.json"
 mv "$work/tokenizer_config.json" "$work/hf/tokenizer_config.json"
 
-tools --convert /work/hf --mmproj --outtype f16 --outfile /work/gguf/mmproj.gguf
-tools --convert /work/hf --outtype bf16 --outfile /work/gguf/parayu-bf16.gguf
+tools --convert /work/hf --outtype bf16 --outfile /work/gguf/full.gguf
 rm "$work/hf/model.safetensors"
-tools --quantize /work/gguf/parayu-bf16.gguf /work/gguf/parayu-q4.gguf Q4_K_M
-rm "$work/gguf/parayu-bf16.gguf"
+tools --quantize /work/gguf/full.gguf /work/gguf/half.gguf Q8_0
 
-mv "$work/gguf/parayu-q4.gguf" models/parayu.gguf
-mv "$work/gguf/mmproj.gguf" models/mmproj.gguf
+mv "$work/gguf/full.gguf" "$work/gguf/half.gguf" models/
 ls -l models
