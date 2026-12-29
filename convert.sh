@@ -23,6 +23,10 @@ for file in config.json generation_config.json processor_config.json tokenizer.j
 done
 echo "$WEIGHTS_SHA256  $work/hf/model.safetensors" | sha256sum -c
 
+# The image's transformers can't read this list. tokenizer.json has the same token.
+jq 'del(.extra_special_tokens)' "$work/hf/tokenizer_config.json" >"$work/tokenizer_config.json"
+mv "$work/tokenizer_config.json" "$work/hf/tokenizer_config.json"
+
 tools --convert /work/hf --mmproj --outtype f16 --outfile /work/gguf/mmproj.gguf
 tools --convert /work/hf --outtype bf16 --outfile /work/gguf/parayu-bf16.gguf
 rm "$work/hf/model.safetensors"
