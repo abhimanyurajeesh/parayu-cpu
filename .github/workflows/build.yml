@@ -47,6 +47,20 @@ jobs:
           sudo swapoff /parayu-swap
           sudo rm /parayu-swap
 
+      - name: Hand over the language part
+        uses: actions/upload-artifact@v7
+        with:
+          path: models/parayu.gguf
+          archive: false
+          retention-days: 1
+
+      - name: Hand over the speech part
+        uses: actions/upload-artifact@v7
+        with:
+          path: models/mmproj.gguf
+          archive: false
+          retention-days: 1
+
       - name: Build
         run: docker build -t "$IMAGE:v0-q4" .
 
