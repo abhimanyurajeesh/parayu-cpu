@@ -13,7 +13,7 @@ work=$(realpath "$1")
 mkdir -p "$work/hf" "$work/gguf" models
 
 tools() {
-  docker run --rm --user "$(id -u):$(id -g)" -e HOME=/tmp -v "$work:/work" "$TOOLS" "$@"
+  docker run --rm --user "$(id -u):$(id -g)" -e HOME=/tmp -e USER=build -v "$work:/work" "$TOOLS" "$@"
 }
 
 for file in config.json generation_config.json processor_config.json tokenizer.json \
