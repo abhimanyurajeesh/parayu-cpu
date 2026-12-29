@@ -1,7 +1,7 @@
 # llama.cpp b13741, server
 FROM ghcr.io/ggml-org/llama.cpp@sha256:f4f011fbe563d864a1cac994d9f12962c58ce6b2cc62eaf75da758a85e2fb6b2
 
-LABEL org.opencontainers.image.source="https://github.com/ohcnetwork/parayu-cpu" \
+LABEL org.opencontainers.image.source="https://github.com/abhimanyurajeesh/parayu-cpu" \
       org.opencontainers.image.title="parayu-cpu" \
       org.opencontainers.image.description="Parayu v0, 4-bit, for a CPU with 5 GB of memory. Built with Indic-Translate from Bodhan AI / AI4Bharat." \
       org.opencontainers.image.licenses="LicenseRef-Indic-Open-Model-License-1.0"

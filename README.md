@@ -9,7 +9,7 @@ This is for trying Parayu out. It is slow, and the smaller weights can cause mor
 ## Run it
 
 ```bash
-docker run --memory 5g --cpus 2 -p 8080:80 -e LLAMA_API_KEY=<a password> ghcr.io/ohcnetwork/parayu-cpu:v0-q4
+docker run --memory 5g --cpus 2 -p 8080:80 -e LLAMA_API_KEY=<a password> ghcr.io/abhimanyurajeesh/parayu-cpu:v0-q4
 ```
 
 It won't start without `LLAMA_API_KEY`. Callers send it as `Authorization: Bearer <a password>`.

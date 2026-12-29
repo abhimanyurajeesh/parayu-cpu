@@ -15,7 +15,7 @@ permissions:
   packages: write
 
 env:
-  IMAGE: ghcr.io/ohcnetwork/parayu-cpu
+  IMAGE: ghcr.io/abhimanyurajeesh/parayu-cpu
 
 jobs:
   image:

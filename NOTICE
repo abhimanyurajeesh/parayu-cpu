@@ -1,5 +1,4 @@
 parayu-cpu
-Copyright 2026 Open Healthcare Network
 
 The image built from this repository holds a modified copy of Parayu v0
 (https://huggingface.co/ohcnetwork/parayu): its weights were converted to
